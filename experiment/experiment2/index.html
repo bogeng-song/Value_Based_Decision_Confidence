@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Value-Based Decision Making</title>
+  
+  <script src="https://unpkg.com/jspsych@7.3.4"></script>
+  <link href="https://unpkg.com/jspsych@7.3.4/css/jspsych.css" rel="stylesheet" type="text/css" />
+  
+  <script src="https://unpkg.com/@jspsych/plugin-preload@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-fullscreen@1.2.1"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-instructions@1.1.4"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-virtual-chinrest@2.0.3"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-button-response@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-slider-response@1.1.3"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+  <style>
+    /* STANDARD PSYCHOPHYSICS BACKGROUND */
+    body { 
+      background: #e0e0e0; 
+      margin: 0; padding: 0; 
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; 
+      color: #333;
+    }
+    #jspsych-target {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh;
+    }
+    .centerbox {
+      width: 800px; max-width: 90%; padding: 40px; background: #ffffff;
+      border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;
+    }
+
+    /* ==========================================================
+       STAGE 2: HORIZONTAL CHOICE LAYOUT
+       ========================================================== */
+    #jspsych-html-button-response-btngroup {
+        display: flex !important;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 4px solid #cccccc; 
+      border-radius: 12px;
+      padding: 10px;
+      margin: 0 15px !important; 
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .choice-btn:hover {
+      transform: scale(1.05); 
+      border-color: #3498db; 
+      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+    }
+
+    .choice-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================
+       NEW 4-POINT CONFIDENCE BUTTONS
+       ========================================================== */
+    .confidence-btn {
+      width: 130px;
+      height: 90px;
+      font-size: 28px !important;
+      font-weight: bold !important;
+      border-radius: 8px !important;
+      margin: 0 15px !important;
+      background-color: #f8f9fa !important;
+      color: #333 !important;
+      border: 2px solid #ccc !important;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      line-height: 1.1;
+    }
+    .confidence-btn:hover {
+      background-color: #3498db !important;
+      color: white !important;
+      border-color: #3498db !important;
+      transform: scale(1.05);
+    }
+    .conf-label {
+      font-size: 14px;
+      font-weight: normal;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="jspsych-target"></div>
+  <script src="value_based_exp.js"></script>
+</body>
+</html>

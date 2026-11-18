@@ -1,0 +1,10 @@
+# Tested with Python 3.10 and the versions below.
+numpy>=1.24          # tested 2.2.6
+scipy>=1.10          # tested 1.15.2
+pandas>=2.0          # tested 2.2.3
+matplotlib>=3.7      # tested 3.8.4
+pybads>=1.0          # model fitting (decision and confidence stages, perceptual re-analysis)
+statsmodels>=0.14    # Figure 5C regressions; tested 0.14.2
+pingouin>=0.5        # Bayes factors; tested 0.5.4
+python-docx>=1.0     # Table 1 as a Word file; tested 1.2.0
+jupyter              # the figure notebooks
