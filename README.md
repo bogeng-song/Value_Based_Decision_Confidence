@@ -116,9 +116,17 @@ figures then use the new fits). Run them from the repository folder, in this ord
 | 5. recovery | `python scripts/run_recovery.py` | `recovery_fits.csv`, `recovery_params.csv` | ~5 min per synthetic dataset (7 &times; 72 datasets) |
 
 Each script takes `--experiment exp1` or `exp2` (default: both), and steps 2, 3 and 5 take
-`--subjects` to fit a subset. Steps 2, 3 and 5 save after every participant (or dataset) and
+`--subjects` to fit a subset. Steps 2 and 5 save after every participant or dataset and
 continue where they stopped when rerun. All settings &mdash; response-time window, exclusion
 thresholds, Monte Carlo sample sizes, optimiser settings, seeds &mdash; are in `valconf/config.py`.
+
+The confidence stage saves after every participant and tracks completed fits by participant
+and model in each experiment's `confidence_fits.csv`. After running step 3 with
+`--experiment exp1 --subjects sub02 --models RASE`, rerun it with the same experiment and
+participant and omit `--models` to reuse the saved RASE fit and fit the six remaining models.
+Rerunning a completed selection performs zero new fits. With `--refit`, the script recomputes
+only the pairs selected by `--experiment`, `--subjects`, and `--models`. Each saved row is
+replaced after its new fit succeeds, and all other rows are preserved.
 
 **Fitting details.** The decision-stage likelihood is estimated by Monte Carlo (50,000 samples per
 trial, fresh on each evaluation) and minimised with [PyBADS](https://github.com/acerbilab/pybads).
