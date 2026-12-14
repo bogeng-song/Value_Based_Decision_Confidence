@@ -59,7 +59,7 @@ valconf/                   the model
     results.py             reading and writing the result tables
 scripts/                   command-line steps that fit the models (in order, below)
 results/                   the fitted results behind the paper (see results/README.md)
-figures/                   one notebook per figure (and Table 1), plus shared style
+figures/                   manuscript figures, panel analyses, Table 1, and shared style
 perceptual_reanalysis/     RASE fitted to Xue, Shekhar & Rahnev (2026)
 ```
 
@@ -79,9 +79,20 @@ Tested with Python 3.10 on Windows 11. No GPU is needed.
 
 ## Redrawing the figures
 
-The fitted results are in `results/`, so every figure can be drawn without refitting. Start
-Jupyter in `figures/` and run a notebook; panels are saved to `figures/output/` (PDF, PNG, SVG),
-one file per panel.
+Open [the manuscript figure notebook](figures/Manuscript_Figures_2_to_7.ipynb) from the
+repository root or `figures/`. Run the common setup, then the settings and drawing cells for
+any figure. The notebook exports Figures 2–7 and S1–S3 as vector PDFs and 600-dpi PNGs in
+`figures/output/manuscript/`. It uses the fitted results in `results/` and calculates the
+descriptive statistics and regressions from the repository's data and saved predictions.
+
+| Supplementary figure | Contents |
+| --- | --- |
+| S1 | RASE parameter recovery for *w* and the three confidence criteria |
+| S2 | Seven-model recovery matrices for both experiments |
+| S3 | RASE weight and confidence slope for both experiments |
+
+Start Jupyter in `figures/` to run the individual panel and analysis notebooks below. Their
+output files are saved to `figures/output/`.
 
 | paper | notebook | files |
 | --- | --- | --- |
@@ -93,10 +104,10 @@ one file per panel.
 | Figure 6 | `Figure6_model_comparison.ipynb` | `fig6_dbic_{exp}` |
 | Figure 7 | `Figure7_perceptual_comparison.ipynb` | `fig7a_perceptual_procedure`, `fig7b_perceptual_dbic`, `fig7c_w_across_tasks` |
 | Table 1 | `Table1_confidence_models.ipynb` | `table_confidence_models.docx` |
-| Supplementary | `FigureS_recovery.ipynb` | `figS_model_recovery`, `figS_parameter_recovery` |
-| Supplementary | `FigureS_w_vs_slope.ipynb` | `figS_w_vs_slope` |
+| Figures S1 and S2 | `FigureS_recovery.ipynb` | `figS_model_recovery`, `figS_parameter_recovery` |
+| Figure S3 | `FigureS_w_vs_slope.ipynb` | `figS_w_vs_slope` |
 
-Each notebook also prints the statistics reported with its figure (tests, effect sizes, Bayes
+The analysis notebooks also print the statistics reported with its figure (tests, effect sizes, Bayes
 factors) and saves them as CSV tables in `figures/output/`. Every figure cell begins with a
 settings block (sizes, labels, axis limits, text sizes).
 
